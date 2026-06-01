@@ -1,0 +1,136 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* MAC BOUFFE design system */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-yellow: var(--brand-yellow);
+  --color-red: var(--brand-red);
+  --color-black: var(--brand-black);
+  --color-cream: var(--brand-cream);
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-ui: "Barlow Condensed", sans-serif;
+  --font-body: "Nunito", sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* MAC BOUFFE brand */
+  --brand-yellow: #F4C400;
+  --brand-red: #D62828;
+  --brand-black: #111111;
+  --brand-cream: #FFF5E6;
+
+  /* shadcn-mapped (dark by default) */
+  --background: #111111;
+  --foreground: #FFF5E6;
+  --card: #1A1A1A;
+  --card-foreground: #FFF5E6;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFF5E6;
+  --primary: #F4C400;
+  --primary-foreground: #111111;
+  --secondary: #1A1A1A;
+  --secondary-foreground: #FFF5E6;
+  --muted: #1F1F1F;
+  --muted-foreground: #BDB0A0;
+  --accent: #F4C400;
+  --accent-foreground: #111111;
+  --destructive: #D62828;
+  --destructive-foreground: #FFF5E6;
+  --border: #2A2A2A;
+  --input: #1F1F1F;
+  --ring: #F4C400;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+  .font-ui { font-family: var(--font-ui); letter-spacing: 0.02em; }
+  .font-body { font-family: var(--font-body); }
+}
+
+@layer utilities {
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #111111 0,
+      #111111 16px,
+      #1A1A1A 16px,
+      #1A1A1A 32px
+    );
+  }
+  .stripe-yellow {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #111111 0,
+      #111111 24px,
+      rgba(244,196,0,0.12) 24px,
+      rgba(244,196,0,0.12) 48px
+    );
+  }
+  .stripe-red {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #D62828 0,
+      #D62828 24px,
+      #B91D1D 24px,
+      #B91D1D 48px
+    );
+  }
+  .glass {
+    background: rgba(17, 17, 17, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .text-yellow { color: var(--brand-yellow); }
+  .bg-yellow { background-color: var(--brand-yellow); }
+  .text-red { color: var(--brand-red); }
+  .bg-red { background-color: var(--brand-red); }
+  .text-cream { color: var(--brand-cream); }
+  .bg-cream { background-color: var(--brand-cream); }
+  .text-charcoal { color: var(--brand-black); }
+  .bg-charcoal { background-color: var(--brand-black); }
+}
